@@ -1,0 +1,7 @@
+build/
+.gradle/
+local.properties
+*.apk
+bridge/data/
+__pycache__/
+*.log
