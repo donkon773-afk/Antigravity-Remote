@@ -6,11 +6,13 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.data.AntigravityRepository
 import com.bfailab.antigravity.data.DeviceBinding
-import com.bfailab.antigravity.data.LocalStore
+import com.bfailab.antigravity.data.LocaleHelper
 import com.bfailab.antigravity.data.StreamEvent
 import com.bfailab.antigravity.model.AppSettings
 import com.bfailab.antigravity.model.ArtifactSummary
@@ -87,7 +89,11 @@ data class AntigravityUiState(
 }
 
 class AntigravityViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = AntigravityRepository(LocalStore(application.applicationContext))
+    private val appContext: Context = application.applicationContext
+    private val repository = AntigravityRepository(appContext)
+
+    private fun s(@StringRes resId: Int, vararg args: Any): String =
+        LocaleHelper.getString(appContext, resId, *args)
 
     private val _uiState = MutableStateFlow(AntigravityUiState())
     val uiState: StateFlow<AntigravityUiState> = _uiState.asStateFlow()
@@ -199,7 +205,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                                 connectionState = ConnectionState.OFFLINE,
                                 bridgeHealth = null,
                                 activeRouteLabel = "",
-                                connectionBanner = if (silent) null else "ПК-мост недоступен: ${err.message}",
+                                connectionBanner = if (silent) null else s(R.string.err_bridge_unavailable, err.message.orEmpty()),
                             )
                         }
                     },
@@ -215,7 +221,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                         _uiState.update {
                             it.copy(
                                 connectionState = ConnectionState.OFFLINE,
-                                connectionBanner = if (silent) null else "ConversationService недоступен: ${err.message}",
+                                connectionBanner = if (silent) null else s(R.string.err_ls_unavailable, err.message.orEmpty()),
                             )
                         }
                     },
@@ -317,7 +323,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                         messages = if (state.activeConversation?.source == "desktop") emptyList() else state.messages,
                     )
                 }
-            } else if (conv.title == "Новый диалог") {
+            } else if (conv.title.isBlank() || conv.title == s(R.string.new_conversation) || conv.title == "New chat") {
                 val newTitle = trimmed.lines().first().take(48)
                 conv = repository.updateConversation(settings, conv, title = newTitle)
                 updateConversationInList(conv)
@@ -418,7 +424,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                     val combined = if (msg.content.isBlank()) {
                         event.message
                     } else {
-                        "${msg.content}\n\n> **Ошибка:** ${event.message}"
+                        "${msg.content}\n\n> **${s(R.string.err_markdown_prefix)}** ${event.message}"
                     }
                     msg.copy(content = combined, isStreaming = false, isError = true)
                 }
@@ -526,7 +532,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                     conversations = remaining,
                     activeConversation = if (isCurrent) null else state.activeConversation,
                     messages = if (isCurrent) emptyList() else state.messages,
-                    snackbarMessage = "Диалог удалён",
+                    snackbarMessage = s(R.string.msg_chat_deleted),
                 )
             }
         }
@@ -540,7 +546,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                     _uiState.update { it.copy(activeArtifactContent = artifact.name to content) }
                 },
                 onFailure = { err ->
-                    _uiState.update { it.copy(snackbarMessage = "Не удалось открыть артефакт: ${err.message}") }
+                    _uiState.update { it.copy(snackbarMessage = s(R.string.err_open_artifact, err.message.orEmpty())) }
                 },
             )
         }
@@ -579,7 +585,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                     settings = effective,
                     showSettingsDialog = false,
                     connectionTestResult = null,
-                    snackbarMessage = "Настройки сохранены",
+                    snackbarMessage = s(R.string.msg_settings_saved),
                 )
             }
             refreshAll(silent = false)
@@ -594,7 +600,10 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                 it.copy(
                     settings = restored,
                     connectionTestResult = null,
-                    snackbarMessage = "Восстановлена привязка к ${restored.boundHostName.ifBlank { "ПК" }}",
+                    snackbarMessage = s(
+                        R.string.msg_binding_restored,
+                        restored.boundHostName.ifBlank { s(R.string.label_pc_fallback) },
+                    ),
                 )
             }
             refreshAll(silent = false)
@@ -619,7 +628,7 @@ class AntigravityViewModel(application: Application) : AndroidViewModel(applicat
                     _uiState.update {
                         it.copy(
                             isTestingConnection = false,
-                            connectionTestResult = false to (err.message ?: "Ошибка подключения"),
+                            connectionTestResult = false to (err.message ?: s(R.string.err_connection_failed)),
                         )
                     }
                 },

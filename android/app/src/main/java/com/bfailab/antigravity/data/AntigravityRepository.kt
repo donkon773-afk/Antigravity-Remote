@@ -1,5 +1,8 @@
 package com.bfailab.antigravity.data
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.AppSettings
 import com.bfailab.antigravity.model.ArtifactSummary
 import com.bfailab.antigravity.model.BridgeHealth
@@ -28,12 +31,15 @@ data class LoadedConversation(
  * while persisting local state seamlessly via [LocalStore].
  */
 class AntigravityRepository(
-    private val localStore: LocalStore,
-    private val bridgeClient: AntigravityBridgeClient = AntigravityBridgeClient(),
-    private val geminiClient: GeminiDirectClient = GeminiDirectClient(),
+    private val appContext: Context,
+    private val localStore: LocalStore = LocalStore(appContext),
+    private val bridgeClient: AntigravityBridgeClient = AntigravityBridgeClient(appContext),
+    private val geminiClient: GeminiDirectClient = GeminiDirectClient(appContext),
     private val lsClient: ConversationServiceClient = ConversationServiceClient(),
-    private val endpointResolver: BridgeEndpointResolver = BridgeEndpointResolver(),
+    private val endpointResolver: BridgeEndpointResolver = BridgeEndpointResolver(appContext = appContext),
 ) {
+    private fun s(@StringRes resId: Int, vararg args: Any): String =
+        LocaleHelper.getString(appContext, resId, *args)
     suspend fun loadSettings(): AppSettings = localStore.getSettings()
 
     suspend fun saveSettings(settings: AppSettings) = localStore.saveSettings(settings)
@@ -60,23 +66,28 @@ class AntigravityRepository(
                     val health = resolved.health
                     val engineDesc = when (health.engine) {
                         "agy-cli" -> "Antigravity CLI (Gemini 4 / Claude 5.5)"
-                        "antigravity-sdk" -> "Antigravity SDK активен"
-                        "gemini-api" -> "Gemini API на ПК"
-                        else -> "Синхронизация Desktop"
+                        "antigravity-sdk" -> s(R.string.engine_sdk_active)
+                        "gemini-api" -> s(R.string.engine_gemini_pc)
+                        else -> s(R.string.engine_desktop_sync)
                     }
-                    "Подключено к ${health.hostname.ifBlank { "PC Bridge" }} • ${resolved.routeLabel} ($engineDesc)" to health
+                    s(
+                        R.string.msg_connected_bridge,
+                        health.hostname.ifBlank { "PC Bridge" },
+                        resolved.routeLabel,
+                        engineDesc,
+                    ) to health
                 }
             }
 
             ConnectionMode.DIRECT_GEMINI -> {
                 geminiClient.verifyApiKey(settings.geminiApiKey).map { count ->
-                    "Gemini API ключ подтверждён (доступно моделей: $count+)" to null
+                    s(R.string.msg_gemini_key_verified, count) to null
                 }
             }
 
             ConnectionMode.CONVERSATION_SERVICE -> {
                 lsClient.listConversations(settings.lsAddress, settings.lsCsrfToken).map { list ->
-                    "Подключено к ConversationService (диалогов: ${list.size})" to null
+                    s(R.string.msg_connected_ls, list.size) to null
                 }
             }
         }
@@ -92,7 +103,7 @@ class AntigravityRepository(
 
     suspend fun fetchWorkspaceFiles(settings: AppSettings): Result<Pair<String, List<WorkspaceFile>>> {
         if (settings.connectionMode != ConnectionMode.PC_BRIDGE) {
-            return Result.failure(IllegalStateException("Просмотр файлов проекта доступен в режиме ПК-моста"))
+            return Result.failure(IllegalStateException(s(R.string.err_workspace_files_bridge_only)))
         }
         return bridgeClient.listWorkspaceFiles(settings.bridgeUrl, settings.bridgeToken)
     }
@@ -142,7 +153,7 @@ class AntigravityRepository(
 
     suspend fun createConversation(
         settings: AppSettings,
-        title: String = "Новый диалог",
+        title: String = s(R.string.new_conversation),
     ): Conversation {
         val now = Instant.now().toString()
         if (settings.connectionMode == ConnectionMode.PC_BRIDGE) {
@@ -308,10 +319,11 @@ class AntigravityRepository(
             }
 
             ConnectionMode.CONVERSATION_SERVICE -> flow {
+                val defaultTitle = s(R.string.new_conversation)
                 val res = lsClient.createConversation(
                     lsAddress = settings.lsAddress,
                     csrfToken = settings.lsCsrfToken,
-                    title = conversation.title.takeIf { it != "Новый диалог" }.orEmpty(),
+                    title = conversation.title.takeIf { it.isNotBlank() && it != defaultTitle && it != "New chat" }.orEmpty(),
                     model = settings.selectedModel,
                     initialPrompt = promptText,
                 )
@@ -319,15 +331,12 @@ class AntigravityRepository(
                     onSuccess = { created ->
                         emit(
                             StreamEvent.ThoughtDelta(
-                                "Запрос отправлен в Antigravity ConversationService (ID: ${created.id})."
+                                s(R.string.msg_ls_thought_sent, created.id)
                             )
                         )
                         emit(
                             StreamEvent.TextDelta(
-                                "Сессия **${created.title}** запущена на Antigravity Language Server.\n\n" +
-                                    "- **Conversation ID:** `${created.id}`\n" +
-                                    "- **Статус:** `${created.runState}`\n\n" +
-                                    "Обновите список диалогов, чтобы отслеживать состояние выполнения, или переключитесь в режим **ПК-мост Antigravity** для полного стриминга ответов и вызовов инструментов."
+                                s(R.string.msg_ls_session_started, created.title, created.id, created.runState)
                             )
                         )
                         emit(StreamEvent.Done(conversationId = created.id, title = created.title))

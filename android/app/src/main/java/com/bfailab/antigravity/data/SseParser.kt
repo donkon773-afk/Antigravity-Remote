@@ -75,7 +75,7 @@ object SseParser {
 
             "error" -> {
                 StreamEvent.Error(
-                    obj["message"]?.jsonPrimitive?.content ?: "Неизвестная ошибка ПК-моста"
+                    obj["message"]?.jsonPrimitive?.content ?: "Unknown PC Bridge error"
                 )
             }
 
@@ -91,7 +91,7 @@ object SseParser {
         val events = mutableListOf<StreamEvent>()
 
         obj["error"]?.jsonObject?.let { errObj ->
-            val msg = errObj["message"]?.jsonPrimitive?.content ?: "Ошибка Gemini API"
+            val msg = errObj["message"]?.jsonPrimitive?.content ?: "Gemini API error"
             events += StreamEvent.Error(msg)
             return events
         }

@@ -34,10 +34,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.DefaultCatalog
 import com.bfailab.antigravity.model.SlashCommandSpec
 import com.bfailab.antigravity.model.ThinkingLevel
@@ -109,12 +111,12 @@ fun ComposerBar(
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = spec.title,
+                                    text = stringResource(spec.titleRes),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = AgyColors.TextPrimary,
                                 )
                                 Text(
-                                    text = spec.description,
+                                    text = stringResource(spec.descriptionRes),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = AgyColors.TextSecondary,
                                     maxLines = 1,
@@ -148,11 +150,10 @@ fun ComposerBar(
                 ) {
                     if (text.isEmpty()) {
                         Text(
-                            text = if (isReadOnlyDesktop) {
-                                "Отправьте сообщение, чтобы продолжить в новом чате..."
-                            } else {
-                                "Спросите Antigravity или введите / для команд..."
-                            },
+                            text = stringResource(
+                                if (isReadOnlyDesktop) R.string.composer_placeholder_readonly
+                                else R.string.composer_placeholder
+                            ),
                             style = MaterialTheme.typography.bodyLarge,
                             color = AgyColors.TextMuted,
                         )
@@ -228,7 +229,7 @@ fun ComposerBar(
                                     modifier = Modifier.size(13.dp),
                                 )
                                 Text(
-                                    text = thinkingLevel.label,
+                                    text = stringResource(thinkingLevel.labelRes),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = if (thinkingLevel != ThinkingLevel.OFF) AgyColors.PlasmaCyan else AgyColors.TextMuted,
                                 )
@@ -248,7 +249,7 @@ fun ComposerBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.Bolt,
-                                        contentDescription = "Слэш-команды",
+                                        contentDescription = stringResource(R.string.composer_slash_commands),
                                         tint = AgyColors.AmberPulse,
                                         modifier = Modifier.size(13.dp),
                                     )
@@ -270,7 +271,7 @@ fun ComposerBar(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Outlined.Stop,
-                                    contentDescription = "Остановить генерацию",
+                                    contentDescription = stringResource(R.string.composer_stop),
                                     tint = AgyColors.ObsidianBg,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -287,7 +288,7 @@ fun ComposerBar(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Outlined.ArrowUpward,
-                                    contentDescription = "Отправить",
+                                    contentDescription = stringResource(R.string.composer_send),
                                     tint = if (canSend) AgyColors.TextPrimary else AgyColors.TextMuted,
                                     modifier = Modifier.size(19.dp),
                                 )

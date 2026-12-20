@@ -240,7 +240,7 @@ class ConversationStore:
             last_preview = last_text.strip().replace("\n", " ")[:120]
         return {
             "id": conv["id"],
-            "title": conv.get("title") or "Новый диалог",
+            "title": conv.get("title") or "New chat",
             "summary": last_preview or conv.get("summary", ""),
             "model": conv.get("model", "gemini-4-neon-high"),
             "workspacePath": conv.get("workspacePath", ""),
@@ -270,7 +270,7 @@ class ConversationStore:
         conv_id = str(uuid.uuid4())
         conv = {
             "id": conv_id,
-            "title": title.strip() or "Новый диалог",
+            "title": title.strip() or "New chat",
             "summary": "",
             "model": model,
             "workspacePath": workspace_path,
@@ -319,7 +319,7 @@ class ConversationStore:
         conv.setdefault("messages", []).append(msg)
         if (
             msg.get("role") == "user"
-            and (not conv.get("title") or conv.get("title") == "Новый диалог")
+            and (not conv.get("title") or conv.get("title") in ("New chat", "Новый диалог", "Новий діалог"))
         ):
             snippet = msg.get("content", "").strip().splitlines()[0][:48]
             if snippet:
@@ -402,7 +402,7 @@ class DesktopBrainReader:
 
     def _peek_transcript(self, transcript: pathlib.Path, fallback_id: str) -> tuple[str, str, int]:
         if not transcript.exists():
-            return (f"Desktop {fallback_id[:8]}", "Локальная сессия Antigravity", 0)
+            return (f"Desktop {fallback_id[:8]}", "Local Antigravity session", 0)
         title = f"Desktop {fallback_id[:8]}"
         preview = ""
         count = 0
@@ -963,13 +963,13 @@ class BridgeServer:
                     await emit(ev_name, payload)
             else:
                 msg = (
-                    "### ПК-мост Antigravity подключён!\n\n"
-                    "На этом компьютере не найден `agy` CLI и не задан `GEMINI_API_KEY`.\n\n"
-                    "Установите Antigravity CLI (`agy`) для доступа к моделям **Gemini 4** и **Claude 5.5**, "
-                    "или укажите `GEMINI_API_KEY` в настройках."
+                    "### Antigravity PC Bridge connected!\n\n"
+                    "Neither `agy` CLI nor `GEMINI_API_KEY` was found on this PC.\n\n"
+                    "Install Antigravity CLI (`agy`) to access **Gemini 4** and **Claude 5.5** models, "
+                    "or set `GEMINI_API_KEY` in settings."
                 )
-                await emit("thought_delta", {"delta": "Проверяю движок генерации: agy CLI и GEMINI_API_KEY не найдены."})
-                full_thinking.append("Проверяю движок генерации: agy CLI и GEMINI_API_KEY не найдены.")
+                await emit("thought_delta", {"delta": "Checking generation engine: agy CLI and GEMINI_API_KEY not found."})
+                full_thinking.append("Checking generation engine: agy CLI and GEMINI_API_KEY not found.")
                 for i in range(0, len(msg), 24):
                     if turn.cancel_event.is_set():
                         break
@@ -985,7 +985,7 @@ class BridgeServer:
                 {
                     "conversationId": conv_id,
                     "messageId": assistant_msg["id"],
-                    "title": self.store.get(conv_id).get("title", "Новый диалог"),
+                    "title": self.store.get(conv_id).get("title", "New chat"),
                     "cancelled": turn.cancel_event.is_set(),
                 },
             )
@@ -1079,7 +1079,7 @@ class BridgeServer:
                     if cid:
                         self.store.update(conv["id"], {"agyConversationId": str(cid)})
                     init_model = evt.get("init", {}).get("model", model)
-                    yield ("thought_delta", {"delta": f"Сессия Antigravity ({init_model}) активна.\n"})
+                    yield ("thought_delta", {"delta": f"Antigravity session ({init_model}) active.\n"})
 
                 elif ev_type == "step_update":
                     upd = evt.get("step_update", {})
@@ -1161,7 +1161,7 @@ class BridgeServer:
                 stderr_txt = ""
                 if proc.stderr is not None:
                     stderr_txt = (await proc.stderr.read()).decode("utf-8", errors="replace").strip()
-                yield ("error", {"message": f"agy завершился с кодом {proc.returncode}: {stderr_txt[:400]}"})
+                yield ("error", {"message": f"agy exited with code {proc.returncode}: {stderr_txt[:400]}"})
         finally:
             if proc.returncode is None:
                 try:

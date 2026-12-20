@@ -1,22 +1,24 @@
 package com.bfailab.antigravity.model
 
+import androidx.annotation.StringRes
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.data.DeviceBinding
 import kotlinx.serialization.Serializable
 import java.util.UUID
 
 @Serializable
-enum class ConnectionMode(val label: String, val shortLabel: String) {
-    PC_BRIDGE("ПК-мост Antigravity", "PC Bridge"),
-    DIRECT_GEMINI("Прямой Gemini API", "Gemini API"),
-    CONVERSATION_SERVICE("Connect RPC (LS)", "Connect LS"),
+enum class ConnectionMode(@get:StringRes val labelRes: Int, @get:StringRes val shortLabelRes: Int) {
+    PC_BRIDGE(R.string.mode_pc_bridge_label, R.string.mode_pc_bridge_short),
+    DIRECT_GEMINI(R.string.mode_direct_gemini_label, R.string.mode_direct_gemini_short),
+    CONVERSATION_SERVICE(R.string.mode_connect_rpc_label, R.string.mode_connect_rpc_short),
 }
 
 @Serializable
-enum class ThinkingLevel(val label: String, val budgetTokens: Int) {
-    OFF("Выкл", 0),
-    LOW("Низкий", 2048),
-    MEDIUM("Средний", 8192),
-    HIGH("Высокий", 16384),
+enum class ThinkingLevel(@get:StringRes val labelRes: Int, val budgetTokens: Int) {
+    OFF(R.string.thinking_off, 0),
+    LOW(R.string.thinking_low, 2048),
+    MEDIUM(R.string.thinking_medium, 8192),
+    HIGH(R.string.thinking_high, 16384),
 }
 
 @Serializable
@@ -67,7 +69,7 @@ data class ChatMessage(
 @Serializable
 data class Conversation(
     val id: String = UUID.randomUUID().toString(),
-    val title: String = "Новый диалог",
+    val title: String = "",
     val summary: String = "",
     val model: String = "gemini-2.5-flash",
     val workspacePath: String = "",
@@ -142,8 +144,8 @@ data class AppSettings(
 
 data class SlashCommandSpec(
     val command: String,
-    val title: String,
-    val description: String,
+    @get:StringRes val titleRes: Int,
+    @get:StringRes val descriptionRes: Int,
     val promptPrefix: String,
 )
 
@@ -224,38 +226,38 @@ object DefaultCatalog {
     val slashCommands: List<SlashCommandSpec> = listOf(
         SlashCommandSpec(
             command = "/plan",
-            title = "Пошаговый план",
-            description = "Спроектировать архитектуру и план реализации перед кодом",
+            titleRes = R.string.slash_plan_title,
+            descriptionRes = R.string.slash_plan_desc,
             promptPrefix = "Create a structured, step-by-step architectural and implementation plan before writing code:\n\n",
         ),
         SlashCommandSpec(
             command = "/debug",
-            title = "Диагностика бага",
-            description = "Найти корневую причину ошибки и предложить точное исправление",
+            titleRes = R.string.slash_debug_title,
+            descriptionRes = R.string.slash_debug_desc,
             promptPrefix = "Diagnose the root cause systematically, list hypotheses, and provide the minimal verified fix:\n\n",
         ),
         SlashCommandSpec(
             command = "/review",
-            title = "Код-ревью",
-            description = "Проверить код на баги, безопасность и производительность",
+            titleRes = R.string.slash_review_title,
+            descriptionRes = R.string.slash_review_desc,
             promptPrefix = "Perform a thorough engineering code review focusing on bugs, security, edge cases, and performance:\n\n",
         ),
         SlashCommandSpec(
             command = "/refactor",
-            title = "Рефакторинг",
-            description = "Улучшить структуру и читаемость без поломки поведения",
+            titleRes = R.string.slash_refactor_title,
+            descriptionRes = R.string.slash_refactor_desc,
             promptPrefix = "Refactor the following code for clarity, modularity, and maintainability while preserving behavior:\n\n",
         ),
         SlashCommandSpec(
             command = "/explain",
-            title = "Объяснить",
-            description = "Разобрать концепцию или фрагмент кода на понятных примерах",
+            titleRes = R.string.slash_explain_title,
+            descriptionRes = R.string.slash_explain_desc,
             promptPrefix = "Explain clearly and concisely with concrete examples:\n\n",
         ),
         SlashCommandSpec(
             command = "/test",
-            title = "Написать тесты",
-            description = "Сгенерировать unit- и edge-case тесты",
+            titleRes = R.string.slash_test_title,
+            descriptionRes = R.string.slash_test_desc,
             promptPrefix = "Write comprehensive unit tests covering normal paths and edge cases for:\n\n",
         ),
     )

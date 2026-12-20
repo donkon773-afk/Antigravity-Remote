@@ -1,5 +1,6 @@
 package com.bfailab.antigravity
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,11 +12,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.bfailab.antigravity.data.LocaleHelper
 import com.bfailab.antigravity.ui.screens.AntigravityAppScreen
 import com.bfailab.antigravity.ui.state.AntigravityViewModel
 import com.bfailab.antigravity.ui.theme.AntigravityTheme
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrapContext(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(

@@ -58,10 +58,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.MessageRole
 import com.bfailab.antigravity.model.ThinkingLevel
 import com.bfailab.antigravity.ui.components.AntigravityBrandMark
@@ -146,7 +148,7 @@ fun AntigravityAppScreen(viewModel: AntigravityViewModel) {
                         IconButton(onClick = { scope.launch { drawerState.open() } }) {
                             Icon(
                                 imageVector = Icons.Outlined.Menu,
-                                contentDescription = "Меню",
+                                contentDescription = stringResource(R.string.action_menu),
                                 tint = AgyColors.TextPrimary,
                             )
                         }
@@ -154,7 +156,7 @@ fun AntigravityAppScreen(viewModel: AntigravityViewModel) {
                     title = {
                         Column {
                             Text(
-                                text = state.activeConversation?.title ?: "Antigravity",
+                                text = state.activeConversation?.title?.ifBlank { stringResource(R.string.new_conversation) } ?: stringResource(R.string.app_name),
                                 style = MaterialTheme.typography.titleMedium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -181,7 +183,7 @@ fun AntigravityAppScreen(viewModel: AntigravityViewModel) {
                                         val host = state.bridgeHealth?.hostname.orEmpty()
                                         if (state.activeRouteLabel.isNotBlank()) "$host (${state.activeRouteLabel})" else host
                                     }
-                                    else -> state.settings.connectionMode.shortLabel
+                                    else -> stringResource(state.settings.connectionMode.shortLabelRes)
                                 }
                                 Text(
                                     text = "$connectionLabel • $selectedModelDisplay",
@@ -197,14 +199,14 @@ fun AntigravityAppScreen(viewModel: AntigravityViewModel) {
                         IconButton(onClick = { viewModel.setShowInspectorSheet(true) }) {
                             Icon(
                                 imageVector = Icons.Outlined.Terminal,
-                                contentDescription = "Инспектор сессии",
+                                contentDescription = stringResource(R.string.session_inspector),
                                 tint = AgyColors.PlasmaCyan,
                             )
                         }
                         IconButton(onClick = { viewModel.setShowSettingsDialog(true) }) {
                             Icon(
                                 imageVector = Icons.Outlined.Settings,
-                                contentDescription = "Настройки подключения",
+                                contentDescription = stringResource(R.string.connection_settings),
                                 tint = AgyColors.TextSecondary,
                             )
                         }
@@ -242,7 +244,7 @@ fun AntigravityAppScreen(viewModel: AntigravityViewModel) {
                 // Offline / Setup Diagnostic Banner
                 if (state.connectionBanner != null || state.connectionState == ConnectionState.NEEDS_SETUP) {
                     val bannerMsg = state.connectionBanner
-                        ?: "Укажите Gemini API Key или подключите ПК-мост Antigravity в настройках."
+                        ?: stringResource(R.string.banner_needs_setup)
                     Surface(
                         onClick = { viewModel.setShowSettingsDialog(true) },
                         color = AgyColors.AmberPulseContainer,
@@ -344,7 +346,7 @@ fun AntigravityAppScreen(viewModel: AntigravityViewModel) {
         AlertDialog(
             onDismissRequest = { viewModel.setRenamingConversation(null) },
             containerColor = AgyColors.ElevatedSurface,
-            title = { Text("Переименовать диалог", color = AgyColors.TextPrimary) },
+            title = { Text(stringResource(R.string.rename_dialog_title), color = AgyColors.TextPrimary) },
             text = {
                 OutlinedTextField(
                     value = newTitle,
@@ -355,12 +357,12 @@ fun AntigravityAppScreen(viewModel: AntigravityViewModel) {
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.renameConversation(conv, newTitle) }) {
-                    Text("Сохранить", color = AgyColors.PlasmaCyan)
+                    Text(stringResource(R.string.action_save), color = AgyColors.PlasmaCyan)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.setRenamingConversation(null) }) {
-                    Text("Отмена", color = AgyColors.TextSecondary)
+                    Text(stringResource(R.string.action_cancel), color = AgyColors.TextSecondary)
                 }
             },
         )
@@ -385,13 +387,13 @@ private fun EmptyHeroCanvas(
         AntigravityBrandMark(size = 64.dp)
         Spacer(Modifier.height(16.dp))
         Text(
-            text = "Antigravity",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineMedium,
             color = AgyColors.TextPrimary,
         )
         Spacer(Modifier.height(6.dp))
         Text(
-            text = "Нативный Android-клиент для агентов, стриминга размышлений и синхронизации с рабочим пространством",
+            text = stringResource(R.string.hero_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = AgyColors.TextSecondary,
             textAlign = TextAlign.Center,
@@ -427,7 +429,7 @@ private fun EmptyHeroCanvas(
                     val host = state.bridgeHealth?.hostname.orEmpty()
                     if (state.activeRouteLabel.isNotBlank()) "$host • ${state.activeRouteLabel}" else host
                 } else {
-                    state.settings.connectionMode.label
+                    stringResource(state.settings.connectionMode.labelRes)
                 }
                 Text(
                     text = pillLabel,
@@ -435,7 +437,7 @@ private fun EmptyHeroCanvas(
                     color = AgyColors.TextPrimary,
                 )
                 Text(
-                    text = "· Изменить",
+                    text = stringResource(R.string.action_change_dot),
                     style = MaterialTheme.typography.labelMedium,
                     color = AgyColors.PlasmaCyan,
                 )
@@ -451,15 +453,15 @@ private fun EmptyHeroCanvas(
         ) {
             StarterCard(
                 icon = Icons.Outlined.Route,
-                title = "План задачи",
-                subtitle = "/plan архитектура",
+                title = stringResource(R.string.starter_plan_title),
+                subtitle = stringResource(R.string.starter_plan_sub),
                 onClick = { onSelectStarter("/plan ") },
                 modifier = Modifier.weight(1f),
             )
             StarterCard(
                 icon = Icons.Outlined.BugReport,
-                title = "Отладка бага",
-                subtitle = "/debug анализ ошибки",
+                title = stringResource(R.string.starter_debug_title),
+                subtitle = stringResource(R.string.starter_debug_sub),
                 onClick = { onSelectStarter("/debug ") },
                 modifier = Modifier.weight(1f),
             )
@@ -471,15 +473,15 @@ private fun EmptyHeroCanvas(
         ) {
             StarterCard(
                 icon = Icons.Outlined.RateReview,
-                title = "Код-ревью",
-                subtitle = "/review проверка кода",
+                title = stringResource(R.string.starter_review_title),
+                subtitle = stringResource(R.string.starter_review_sub),
                 onClick = { onSelectStarter("/review ") },
                 modifier = Modifier.weight(1f),
             )
             StarterCard(
                 icon = Icons.Outlined.Code,
-                title = "Рефакторинг",
-                subtitle = "/refactor улучшить код",
+                title = stringResource(R.string.starter_refactor_title),
+                subtitle = stringResource(R.string.starter_refactor_sub),
                 onClick = { onSelectStarter("/refactor ") },
                 modifier = Modifier.weight(1f),
             )
