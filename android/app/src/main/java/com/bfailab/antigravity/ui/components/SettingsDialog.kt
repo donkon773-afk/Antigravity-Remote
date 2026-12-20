@@ -1,5 +1,6 @@
 package com.bfailab.antigravity.ui.components
 
+import android.app.Activity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -48,15 +49,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.data.DeviceBinding
+import com.bfailab.antigravity.data.LocaleHelper
 import com.bfailab.antigravity.model.AppSettings
 import com.bfailab.antigravity.model.ConnectionMode
 import com.bfailab.antigravity.ui.theme.AgyColors
@@ -72,7 +78,10 @@ fun SettingsDialog(
     onSave: (AppSettings) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val activity = context as? Activity
     var draft by remember(currentSettings) { mutableStateOf(currentSettings) }
+    var selectedLanguage by remember { mutableStateOf(LocaleHelper.getSavedLanguage(context)) }
     var showSecret by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
 
@@ -97,20 +106,30 @@ fun SettingsDialog(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Outlined.Close, contentDescription = "Закрыть", tint = AgyColors.TextPrimary)
+                        Icon(
+                            Icons.Outlined.Close,
+                            contentDescription = stringResource(R.string.action_close),
+                            tint = AgyColors.TextPrimary,
+                        )
                     }
                     Text(
-                        text = "Подключение Antigravity",
+                        text = stringResource(R.string.settings_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = AgyColors.TextPrimary,
                     )
                 }
                 Button(
-                    onClick = { onSave(draft) },
+                    onClick = {
+                        val prevLang = LocaleHelper.getSavedLanguage(context)
+                        onSave(draft)
+                        if (selectedLanguage != prevLang) {
+                            activity?.let { LocaleHelper.setLanguage(it, selectedLanguage) }
+                        }
+                    },
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = AgyColors.OrbitalIndigo),
                 ) {
-                    Text("Сохранить")
+                    Text(stringResource(R.string.action_save))
                 }
             }
 
@@ -121,9 +140,50 @@ fun SettingsDialog(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                // Language Selector
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_section_language),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AgyColors.TextMuted,
+                    )
+                    val languageOptions = listOf(
+                        "" to stringResource(R.string.language_system),
+                        "en" to stringResource(R.string.language_en),
+                        "uk" to stringResource(R.string.language_uk),
+                        "ru" to stringResource(R.string.language_ru),
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        languageOptions.forEach { (tag, label) ->
+                            val active = selectedLanguage == tag
+                            Surface(
+                                onClick = { selectedLanguage = tag },
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (active) AgyColors.PlasmaCyanContainer else AgyColors.CardSurface,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (active) AgyColors.PlasmaCyan else AgyColors.SubtleBorder,
+                                ),
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (active) AgyColors.PlasmaCyan else AgyColors.TextSecondary,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.padding(vertical = 9.dp, horizontal = 4.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+
                 // Mode Selection Cards
                 Text(
-                    text = "РЕЖИМ ПОДКЛЮЧЕНИЯ",
+                    text = stringResource(R.string.settings_section_mode),
                     style = MaterialTheme.typography.labelSmall,
                     color = AgyColors.TextMuted,
                 )
@@ -132,22 +192,22 @@ fun SettingsDialog(
                     ModeCard(
                         selected = draft.connectionMode == ConnectionMode.PC_BRIDGE,
                         icon = Icons.Outlined.Computer,
-                        title = "ПК-мост Antigravity (Рекомендуется)",
-                        subtitle = "Antigravity SDK, стриминг мыслей и вызовов инструментов, синхронизация локальных чатов Desktop и файлов проекта по Wi-Fi / Tailscale / USB.",
+                        title = stringResource(R.string.settings_mode_bridge_title),
+                        subtitle = stringResource(R.string.settings_mode_bridge_sub),
                         onClick = { draft = draft.copy(connectionMode = ConnectionMode.PC_BRIDGE) },
                     )
                     ModeCard(
                         selected = draft.connectionMode == ConnectionMode.DIRECT_GEMINI,
                         icon = Icons.Outlined.Cloud,
-                        title = "Прямой Gemini API (Автономно)",
-                        subtitle = "Работает прямо с телефона без ПК. Поддерживает потоковую генерацию, Thinking и историю диалогов локально на устройстве.",
+                        title = stringResource(R.string.settings_mode_gemini_title),
+                        subtitle = stringResource(R.string.settings_mode_gemini_sub),
                         onClick = { draft = draft.copy(connectionMode = ConnectionMode.DIRECT_GEMINI) },
                     )
                     ModeCard(
                         selected = draft.connectionMode == ConnectionMode.CONVERSATION_SERVICE,
                         icon = Icons.Outlined.Hub,
-                        title = "Прямой Connect RPC (ConversationService)",
-                        subtitle = "Напрямую к product.v1.ConversationService локального Antigravity Language Server по адресу и CSRF-токену.",
+                        title = stringResource(R.string.settings_mode_rpc_title),
+                        subtitle = stringResource(R.string.settings_mode_rpc_sub),
                         onClick = { draft = draft.copy(connectionMode = ConnectionMode.CONVERSATION_SERVICE) },
                     )
                 }
@@ -173,13 +233,13 @@ fun SettingsDialog(
                                     ) {
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
-                                                text = "Постоянная привязка к ПК",
+                                                text = stringResource(R.string.settings_binding_title),
                                                 style = MaterialTheme.typography.titleSmall,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = AgyColors.PlasmaCyan,
                                             )
                                             Text(
-                                                text = "${DeviceBinding.hostName} ← ${DeviceBinding.deviceName.ifBlank { "Это устройство" }}",
+                                                text = "${DeviceBinding.hostName} ← ${DeviceBinding.deviceName.ifBlank { stringResource(R.string.settings_this_device) }}",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = AgyColors.TextPrimary,
                                             )
@@ -198,12 +258,12 @@ fun SettingsDialog(
                                             colors = SwitchDefaults.colors(checkedThumbColor = AgyColors.PlasmaCyan),
                                         )
                                     }
-                                    val routeInfo = buildString {
-                                        if (activeRouteLabel.isNotBlank()) {
-                                            append("Активный маршрут: $activeRouteLabel • ")
-                                        }
-                                        append("Автопереключение: Wi-Fi LAN → Tailscale → USB → UDP-поиск")
+                                    val activeRoutePrefix = if (activeRouteLabel.isNotBlank()) {
+                                        stringResource(R.string.settings_active_route, activeRouteLabel)
+                                    } else {
+                                        ""
                                     }
+                                    val routeInfo = activeRoutePrefix + stringResource(R.string.settings_auto_failover)
                                     Text(
                                         text = routeInfo,
                                         style = MaterialTheme.typography.labelSmall,
@@ -220,7 +280,7 @@ fun SettingsDialog(
                                         modifier = Modifier.fillMaxWidth(),
                                     ) {
                                         Text(
-                                            text = "Переподключить к ${DeviceBinding.hostName}",
+                                            text = stringResource(R.string.settings_reconnect_host, DeviceBinding.hostName),
                                             color = AgyColors.PlasmaCyan,
                                         )
                                     }
@@ -229,21 +289,21 @@ fun SettingsDialog(
                         }
 
                         Text(
-                            text = "ПАРАМЕТРЫ ПК-МОСТА",
+                            text = stringResource(R.string.settings_section_bridge_params),
                             style = MaterialTheme.typography.labelSmall,
                             color = AgyColors.TextMuted,
                         )
                         SettingsInput(
-                            label = "URL ПК-моста",
+                            label = stringResource(R.string.settings_bridge_url_label),
                             value = draft.bridgeUrl,
                             onValueChange = { draft = draft.copy(bridgeUrl = it) },
-                            placeholder = "http://192.168.1.50:8787 или http://127.0.0.1:8787",
+                            placeholder = stringResource(R.string.settings_bridge_url_placeholder),
                         )
                         SettingsInput(
-                            label = "Токен авторизации (если задан AGY_BRIDGE_TOKEN)",
+                            label = stringResource(R.string.settings_bridge_token_label),
                             value = draft.bridgeToken,
                             onValueChange = { draft = draft.copy(bridgeToken = it) },
-                            placeholder = "Необязательно для домашней сети",
+                            placeholder = stringResource(R.string.settings_bridge_token_placeholder),
                             secret = !showSecret,
                             trailingIcon = {
                                 IconButton(onClick = { showSecret = !showSecret }) {
@@ -256,10 +316,10 @@ fun SettingsDialog(
                             },
                         )
                         SettingsInput(
-                            label = "Gemini API Key (опционально, передаётся на ПК-мост)",
+                            label = stringResource(R.string.settings_bridge_gemini_key_label),
                             value = draft.geminiApiKey,
                             onValueChange = { draft = draft.copy(geminiApiKey = it) },
-                            placeholder = "AIza... (если не задан в env на ПК)",
+                            placeholder = stringResource(R.string.settings_bridge_gemini_key_placeholder),
                             secret = !showSecret,
                         )
 
@@ -277,7 +337,7 @@ fun SettingsDialog(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Подключение по USB (без Wi-Fi)",
+                                        text = stringResource(R.string.settings_usb_title),
                                         style = MaterialTheme.typography.labelLarge,
                                         color = AgyColors.PlasmaCyan,
                                     )
@@ -295,7 +355,7 @@ fun SettingsDialog(
                                 ) {
                                     Icon(
                                         Icons.Outlined.ContentCopy,
-                                        contentDescription = "Копировать команду",
+                                        contentDescription = stringResource(R.string.action_copy_command),
                                         tint = AgyColors.TextSecondary,
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -310,12 +370,12 @@ fun SettingsDialog(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Синхронизировать Antigravity Desktop",
+                                    text = stringResource(R.string.settings_sync_desktop_title),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = AgyColors.TextPrimary,
                                 )
                                 Text(
-                                    text = "Показывать локальные сессии и артефакты с ПК",
+                                    text = stringResource(R.string.settings_sync_desktop_sub),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = AgyColors.TextMuted,
                                 )
@@ -330,15 +390,15 @@ fun SettingsDialog(
 
                     ConnectionMode.DIRECT_GEMINI -> {
                         Text(
-                            text = "ПРЯМОЙ GEMINI API",
+                            text = stringResource(R.string.settings_section_direct_gemini),
                             style = MaterialTheme.typography.labelSmall,
                             color = AgyColors.TextMuted,
                         )
                         SettingsInput(
-                            label = "Gemini API Key",
+                            label = stringResource(R.string.settings_gemini_key_label),
                             value = draft.geminiApiKey,
                             onValueChange = { draft = draft.copy(geminiApiKey = it) },
-                            placeholder = "AIza... (aistudio.google.com/app/api-keys)",
+                            placeholder = stringResource(R.string.settings_gemini_key_placeholder),
                             secret = !showSecret,
                             trailingIcon = {
                                 IconButton(onClick = { showSecret = !showSecret }) {
@@ -354,7 +414,7 @@ fun SettingsDialog(
 
                     ConnectionMode.CONVERSATION_SERVICE -> {
                         Text(
-                            text = "ANTIGRAVITY LANGUAGE SERVER (CONNECT RPC)",
+                            text = stringResource(R.string.settings_section_ls),
                             style = MaterialTheme.typography.labelSmall,
                             color = AgyColors.TextMuted,
                         )
@@ -368,7 +428,7 @@ fun SettingsDialog(
                             label = "x-antigravity-csrf-token",
                             value = draft.lsCsrfToken,
                             onValueChange = { draft = draft.copy(lsCsrfToken = it) },
-                            placeholder = "CSRF токен сервера",
+                            placeholder = stringResource(R.string.settings_ls_csrf_placeholder),
                             secret = !showSecret,
                         )
                     }
@@ -389,9 +449,9 @@ fun SettingsDialog(
                             color = AgyColors.PlasmaCyan,
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text("Проверка соединения...", color = AgyColors.TextPrimary)
+                        Text(stringResource(R.string.settings_testing_connection), color = AgyColors.TextPrimary)
                     } else {
-                        Text("Проверить подключение", color = AgyColors.PlasmaCyan)
+                        Text(stringResource(R.string.settings_test_connection), color = AgyColors.PlasmaCyan)
                     }
                 }
 
@@ -428,7 +488,7 @@ fun SettingsDialog(
 
                 // System Instructions
                 Text(
-                    text = "СИСТЕМНЫЕ ИНСТРУКЦИИ АГЕНТА",
+                    text = stringResource(R.string.settings_section_system_instructions),
                     style = MaterialTheme.typography.labelSmall,
                     color = AgyColors.TextMuted,
                 )

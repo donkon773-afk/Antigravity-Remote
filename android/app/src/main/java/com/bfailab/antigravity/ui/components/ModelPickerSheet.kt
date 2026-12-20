@@ -34,9 +34,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.ModelOption
 import com.bfailab.antigravity.model.ThinkingLevel
 import com.bfailab.antigravity.ui.theme.AgyColors
@@ -71,7 +73,7 @@ fun ModelPickerSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Модели Antigravity (${models.size})",
+                    text = stringResource(R.string.model_picker_title, models.size),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -90,7 +92,7 @@ fun ModelPickerSheet(
                         modifier = Modifier.size(16.dp),
                     )
                     Text(
-                        text = "Глубина размышлений (Thinking)",
+                        text = stringResource(R.string.model_picker_thinking_depth),
                         style = MaterialTheme.typography.labelLarge,
                         color = AgyColors.TextSecondary,
                     )
@@ -112,7 +114,7 @@ fun ModelPickerSheet(
                             modifier = Modifier.weight(1f),
                         ) {
                             Text(
-                                text = level.label,
+                                text = stringResource(level.labelRes),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (active) AgyColors.PlasmaCyan else AgyColors.TextSecondary,
                                 modifier = Modifier.padding(vertical = 9.dp, horizontal = 4.dp),
@@ -204,7 +206,7 @@ fun ModelPickerSheet(
                     onValueChange = { customModel = it },
                     placeholder = {
                         Text(
-                            "Другой model ID (напр. gemini-4-neon-xhigh)",
+                            stringResource(R.string.model_picker_custom_placeholder),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     },
@@ -228,7 +230,7 @@ fun ModelPickerSheet(
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = AgyColors.OrbitalIndigo),
                 ) {
-                    Text("Ок")
+                    Text(stringResource(R.string.action_ok))
                 }
             }
 

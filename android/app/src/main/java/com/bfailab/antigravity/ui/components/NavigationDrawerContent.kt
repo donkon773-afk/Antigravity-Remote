@@ -56,9 +56,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.Conversation
 import com.bfailab.antigravity.ui.state.AntigravityUiState
 import com.bfailab.antigravity.ui.state.ConnectionState
@@ -120,7 +122,7 @@ fun AntigravityDrawerContent(
                             color = AgyColors.TextPrimary,
                         )
                         Text(
-                            text = state.settings.connectionMode.shortLabel,
+                            text = stringResource(state.settings.connectionMode.shortLabelRes),
                             style = MaterialTheme.typography.labelSmall,
                             color = AgyColors.PlasmaCyan,
                         )
@@ -129,7 +131,7 @@ fun AntigravityDrawerContent(
                 IconButton(onClick = onRefresh, modifier = Modifier.size(34.dp)) {
                     Icon(
                         imageVector = Icons.Outlined.Refresh,
-                        contentDescription = "Синхронизировать",
+                        contentDescription = stringResource(R.string.action_sync),
                         tint = AgyColors.TextSecondary,
                         modifier = Modifier.size(18.dp),
                     )
@@ -139,7 +141,7 @@ fun AntigravityDrawerContent(
             // Connection Status Pill
             ConnectionStatusPill(
                 connectionState = state.connectionState,
-                modeLabel = state.settings.connectionMode.label,
+                modeLabel = stringResource(state.settings.connectionMode.labelRes),
                 engine = state.bridgeHealth?.engine,
                 onClick = onOpenSettings,
                 modifier = Modifier.padding(horizontal = 14.dp),
@@ -167,7 +169,7 @@ fun AntigravityDrawerContent(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = "Новый диалог",
+                    text = stringResource(R.string.new_conversation),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -181,7 +183,7 @@ fun AntigravityDrawerContent(
                 onValueChange = onSearchChange,
                 placeholder = {
                     Text(
-                        "Поиск диалогов...",
+                        stringResource(R.string.drawer_search_placeholder),
                         style = MaterialTheme.typography.bodySmall,
                         color = AgyColors.TextMuted,
                     )
@@ -219,7 +221,7 @@ fun AntigravityDrawerContent(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 if (pinned.isNotEmpty()) {
-                    item { SectionLabel("ЗАКРЕПЛЁННЫЕ") }
+                    item { SectionLabel(stringResource(R.string.drawer_section_pinned)) }
                     items(pinned, key = { "pin_${it.id}" }) { conv ->
                         ConversationRow(
                             conversation = conv,
@@ -234,7 +236,7 @@ fun AntigravityDrawerContent(
                 }
 
                 if (regular.isNotEmpty()) {
-                    item { SectionLabel("ДИАЛОГИ") }
+                    item { SectionLabel(stringResource(R.string.drawer_section_chats)) }
                     items(regular, key = { it.id }) { conv ->
                         ConversationRow(
                             conversation = conv,
@@ -249,7 +251,7 @@ fun AntigravityDrawerContent(
                 }
 
                 if (desktop.isNotEmpty()) {
-                    item { SectionLabel("ANTIGRAVITY DESKTOP (${desktop.size})") }
+                    item { SectionLabel(stringResource(R.string.drawer_section_desktop, desktop.size)) }
                     items(desktop, key = { it.id }) { conv ->
                         ConversationRow(
                             conversation = conv,
@@ -272,7 +274,7 @@ fun AntigravityDrawerContent(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "Пока нет диалогов",
+                                text = stringResource(R.string.drawer_empty_chats),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = AgyColors.TextMuted,
                             )
@@ -325,7 +327,7 @@ fun AntigravityDrawerContent(
                         modifier = Modifier.size(19.dp),
                     )
                     Text(
-                        text = "Подключение и настройки",
+                        text = stringResource(R.string.drawer_connection_settings),
                         style = MaterialTheme.typography.bodyMedium,
                         color = AgyColors.TextPrimary,
                     )
@@ -358,34 +360,34 @@ private fun ConnectionStatusPill(
             AgyColors.SignalEmerald,
             AgyColors.SignalEmeraldContainer,
             when (engine) {
-                "agy-cli" -> "Antigravity 4 онлайн"
-                "antigravity-sdk" -> "SDK онлайн"
-                else -> "Подключено"
+                "agy-cli" -> stringResource(R.string.status_agy_online)
+                "antigravity-sdk" -> stringResource(R.string.status_sdk_online)
+                else -> stringResource(R.string.status_connected)
             },
         )
 
         ConnectionState.DIRECT_READY -> Triple(
             AgyColors.PlasmaCyan,
             AgyColors.PlasmaCyanContainer,
-            "Gemini API готов",
+            stringResource(R.string.status_gemini_ready),
         )
 
         ConnectionState.CONNECTING -> Triple(
             AgyColors.AmberPulse,
             AgyColors.AmberPulseContainer,
-            "Подключение...",
+            stringResource(R.string.status_connecting),
         )
 
         ConnectionState.NEEDS_SETUP -> Triple(
             AgyColors.AmberPulse,
             AgyColors.AmberPulseContainer,
-            "Нужен API-ключ",
+            stringResource(R.string.status_needs_api_key),
         )
 
         ConnectionState.OFFLINE -> Triple(
             AgyColors.CrimsonAlert,
             AgyColors.CrimsonContainer,
-            "Не подключено",
+            stringResource(R.string.status_offline),
         )
     }
 
@@ -428,7 +430,7 @@ private fun ConnectionStatusPill(
                 }
             }
             Text(
-                text = "Настроить",
+                text = stringResource(R.string.action_configure),
                 style = MaterialTheme.typography.labelSmall,
                 color = AgyColors.TextPrimary,
             )
@@ -479,7 +481,7 @@ private fun ConversationRow(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(
-                        text = conversation.title,
+                        text = conversation.title.ifBlank { stringResource(R.string.new_conversation) },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                         color = AgyColors.TextPrimary,
@@ -515,7 +517,7 @@ private fun ConversationRow(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.MoreVert,
-                            contentDescription = "Действия",
+                            contentDescription = stringResource(R.string.action_actions),
                             tint = AgyColors.TextMuted,
                             modifier = Modifier.size(16.dp),
                         )
@@ -526,7 +528,7 @@ private fun ConversationRow(
                         containerColor = AgyColors.ElevatedSurface,
                     ) {
                         DropdownMenuItem(
-                            text = { Text(if (conversation.pinned) "Открепить" else "Закрепить") },
+                            text = { Text(stringResource(if (conversation.pinned) R.string.action_unpin else R.string.action_pin)) },
                             leadingIcon = { Icon(Icons.Outlined.PushPin, null, Modifier.size(17.dp)) },
                             onClick = {
                                 menuExpanded = false
@@ -534,7 +536,7 @@ private fun ConversationRow(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text(if (conversation.starred) "Убрать из избранного" else "В избранное") },
+                            text = { Text(stringResource(if (conversation.starred) R.string.action_unstar else R.string.action_star)) },
                             leadingIcon = {
                                 Icon(
                                     if (conversation.starred) Icons.Outlined.Star else Icons.Outlined.StarBorder,
@@ -548,7 +550,7 @@ private fun ConversationRow(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Переименовать") },
+                            text = { Text(stringResource(R.string.action_rename)) },
                             leadingIcon = { Icon(Icons.Outlined.Edit, null, Modifier.size(17.dp)) },
                             onClick = {
                                 menuExpanded = false
@@ -556,7 +558,7 @@ private fun ConversationRow(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Удалить", color = AgyColors.CrimsonAlert) },
+                            text = { Text(stringResource(R.string.action_delete), color = AgyColors.CrimsonAlert) },
                             leadingIcon = {
                                 Icon(
                                     Icons.Outlined.DeleteOutline,

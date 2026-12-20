@@ -1,3 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Antigravity</string>
+
+    <!-- Connection modes -->
+    <string name="mode_pc_bridge_label">Antigravity PC Bridge</string>
+    <string name="mode_pc_bridge_short">PC Bridge</string>
+    <string name="mode_direct_gemini_label">Direct Gemini API</string>
+    <string name="mode_direct_gemini_short">Gemini API</string>
+    <string name="mode_connect_rpc_label">Connect RPC (LS)</string>
+    <string name="mode_connect_rpc_short">Connect LS</string>
+
+    <!-- Thinking levels -->
+    <string name="thinking_off">Off</string>
+    <string name="thinking_low">Low</string>
+    <string name="thinking_medium">Medium</string>
+    <string name="thinking_high">High</string>
+
+    <!-- Slash commands -->
+    <string name="slash_plan_title">Step-by-step plan</string>
+    <string name="slash_plan_desc">Design architecture and implementation plan before coding</string>
+    <string name="slash_debug_title">Bug diagnosis</string>
+    <string name="slash_debug_desc">Find the root cause and propose an accurate fix</string>
+    <string name="slash_review_title">Code review</string>
+    <string name="slash_review_desc">Check code for bugs, security, and performance</string>
+    <string name="slash_refactor_title">Refactoring</string>
+    <string name="slash_refactor_desc">Improve structure and readability without breaking behavior</string>
+    <string name="slash_explain_title">Explain</string>
+    <string name="slash_explain_desc">Break down a concept or code snippet with clear examples</string>
+    <string name="slash_test_title">Write tests</string>
+    <string name="slash_test_desc">Generate unit and edge-case tests</string>
+
+    <!-- Common actions & labels -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_ok">OK</string>
+    <string name="action_open">Open</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Regenerate</string>
+    <string name="action_copy_code">Copy code</string>
+    <string name="action_copy_response">Copy response</string>
+    <string name="action_copy_command">Copy command</string>
+    <string name="action_configure">Configure</string>
+    <string name="action_change_dot">· Change</string>
+    <string name="action_menu">Menu</string>
+    <string name="action_sync">Sync</string>
+    <string name="action_actions">Actions</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="action_star">Add to favorites</string>
+    <string name="action_unstar">Remove from favorites</string>
+
+    <!-- Main screen -->
+    <string name="new_conversation">New chat</string>
+    <string name="session_inspector">Session Inspector</string>
+    <string name="connection_settings">Connection settings</string>
+    <string name="banner_needs_setup">Enter a Gemini API Key or connect Antigravity PC Bridge in settings.</string>
+    <string name="rename_dialog_title">Rename chat</string>
+    <string name="hero_subtitle">Native Android client for agents, streaming reasoning, and workspace sync</string>
+    <string name="starter_plan_title">Task plan</string>
+    <string name="starter_plan_sub">/plan architecture</string>
+    <string name="starter_debug_title">Debug issue</string>
+    <string name="starter_debug_sub">/debug error analysis</string>
+    <string name="starter_review_title">Code review</string>
+    <string name="starter_review_sub">/review check code</string>
+    <string name="starter_refactor_title">Refactoring</string>
+    <string name="starter_refactor_sub">/refactor improve code</string>
+
+    <!-- Composer -->
+    <string name="composer_placeholder_readonly">Send a message to continue in a new chat...</string>
+    <string name="composer_placeholder">Ask Antigravity or type / for commands...</string>
+    <string name="composer_slash_commands">Slash commands</string>
+    <string name="composer_stop">Stop generation</string>
+    <string name="composer_send">Send</string>
+
+    <!-- Message bubble -->
+    <string name="status_thinking">thinking...</string>
+    <string name="status_generating">generating...</string>
+    <string name="status_connecting_agent">Connecting to agent...</string>
+    <string name="thinking_process_streaming">Reasoning...</string>
+    <string name="thinking_process">Reasoning</string>
+    <string name="tool_args">ARGS</string>
+    <string name="tool_output">OUTPUT</string>
+
+    <!-- Navigation drawer -->
+    <string name="drawer_search_placeholder">Search chats...</string>
+    <string name="drawer_section_pinned">PINNED</string>
+    <string name="drawer_section_chats">CHATS</string>
+    <string name="drawer_section_desktop">ANTIGRAVITY DESKTOP (%1$d)</string>
+    <string name="drawer_empty_chats">No chats yet</string>
+    <string name="drawer_connection_settings">Connection &amp; Settings</string>
+    <string name="status_agy_online">Antigravity 4 online</string>
+    <string name="status_sdk_online">SDK online</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_gemini_ready">Gemini API ready</string>
+    <string name="status_connecting">Connecting...</string>
+    <string name="status_needs_api_key">API key required</string>
+    <string name="status_offline">Disconnected</string>
+
+    <!-- Model picker -->
+    <string name="model_picker_title">Antigravity Models (%1$d)</string>
+    <string name="model_picker_thinking_depth">Reasoning depth (Thinking)</string>
+    <string name="model_picker_custom_placeholder">Custom model ID (e.g. gemini-4-neon-xhigh)</string>
+
+    <!-- Inspector sheet -->
+    <string name="inspector_tab_tools">Tools (%1$d)</string>
+    <string name="inspector_tab_artifacts">Artifacts (%1$d)</string>
+    <string name="inspector_tab_files">Files (%1$d)</string>
+    <string name="inspector_metric_input">Input</string>
+    <string name="inspector_metric_output">Output</string>
+    <string name="inspector_metric_thoughts">Thoughts</string>
+    <string name="inspector_empty_tools">No tool calls in this session yet. In PC Bridge mode with Antigravity SDK, all live tool calls appear here.</string>
+    <string name="inspector_empty_artifacts">No artifacts found. Select a synced Antigravity Desktop session from the drawer to view its Markdown artifacts.</string>
+    <string name="inspector_bytes">%1$d bytes</string>
+    <string name="inspector_empty_files">Connect Antigravity PC Bridge to browse the active project file tree on your computer.</string>
+
+    <!-- Settings dialog -->
+    <string name="settings_title">Antigravity Settings</string>
+    <string name="settings_section_language">LANGUAGE</string>
+    <string name="language_system">System</string>
+    <string name="language_en">English</string>
+    <string name="language_uk">Українська</string>
+    <string name="language_ru">Русский</string>
+    <string name="settings_section_mode">CONNECTION MODE</string>
+    <string name="settings_mode_bridge_title">Antigravity PC Bridge (Recommended)</string>
+    <string name="settings_mode_bridge_sub">Antigravity SDK, streaming thoughts and tool calls, sync of local Desktop chats and project files over Wi-Fi / Tailscale / USB.</string>
+    <string name="settings_mode_gemini_title">Direct Gemini API (Standalone)</string>
+    <string name="settings_mode_gemini_sub">Works directly from your phone without a PC. Supports streaming generation, Thinking, and local chat history on device.</string>
+    <string name="settings_mode_rpc_title">Direct Connect RPC (ConversationService)</string>
+    <string name="settings_mode_rpc_sub">Connects directly to product.v1.ConversationService on the local Antigravity Language Server via address and CSRF token.</string>
+    <string name="settings_binding_title">Permanent PC Binding</string>
+    <string name="settings_this_device">This device</string>
+    <string name="settings_active_route">Active route: %1$s • </string>
+    <string name="settings_auto_failover">Auto-failover: Wi-Fi LAN → Tailscale → USB → UDP discovery</string>
+    <string name="settings_reconnect_host">Reconnect to %1$s</string>
+    <string name="settings_section_bridge_params">PC BRIDGE SETTINGS</string>
+    <string name="settings_bridge_url_label">PC Bridge URL</string>
+    <string name="settings_bridge_url_placeholder">http://192.168.1.50:8787 or http://127.0.0.1:8787</string>
+    <string name="settings_bridge_token_label">Auth token (if AGY_BRIDGE_TOKEN is set)</string>
+    <string name="settings_bridge_token_placeholder">Optional on home network</string>
+    <string name="settings_bridge_gemini_key_label">Gemini API Key (optional, passed to PC Bridge)</string>
+    <string name="settings_bridge_gemini_key_placeholder">AIza... (if not set in PC env)</string>
+    <string name="settings_usb_title">USB connection (no Wi-Fi)</string>
+    <string name="settings_sync_desktop_title">Sync Antigravity Desktop</string>
+    <string name="settings_sync_desktop_sub">Show local sessions and artifacts from PC</string>
+    <string name="settings_section_direct_gemini">DIRECT GEMINI API</string>
+    <string name="settings_gemini_key_label">Gemini API Key</string>
+    <string name="settings_gemini_key_placeholder">AIza... (aistudio.google.com/app/api-keys)</string>
+    <string name="settings_section_ls">ANTIGRAVITY LANGUAGE SERVER (CONNECT RPC)</string>
+    <string name="settings_ls_csrf_placeholder">Server CSRF token</string>
+    <string name="settings_testing_connection">Testing connection...</string>
+    <string name="settings_test_connection">Test connection</string>
+    <string name="settings_section_system_instructions">AGENT SYSTEM INSTRUCTIONS</string>
+
+    <!-- ViewModel / Repository / Client messages -->
+    <string name="err_bridge_unavailable">PC Bridge unavailable: %1$s</string>
+    <string name="err_ls_unavailable">ConversationService unavailable: %1$s</string>
+    <string name="err_markdown_prefix">Error:</string>
+    <string name="msg_chat_deleted">Chat deleted</string>
+    <string name="err_open_artifact">Failed to open artifact: %1$s</string>
+    <string name="msg_settings_saved">Settings saved</string>
+    <string name="msg_binding_restored">Restored binding to %1$s</string>
+    <string name="label_pc_fallback">PC</string>
+    <string name="err_connection_failed">Connection error</string>
+    <string name="engine_sdk_active">Antigravity SDK active</string>
+    <string name="engine_gemini_pc">Gemini API on PC</string>
+    <string name="engine_desktop_sync">Desktop sync</string>
+    <string name="msg_connected_bridge">Connected to %1$s • %2$s (%3$s)</string>
+    <string name="msg_gemini_key_verified">Gemini API key verified (%1$d+ models available)</string>
+    <string name="msg_connected_ls">Connected to ConversationService (%1$d chats)</string>
+    <string name="err_workspace_files_bridge_only">Workspace file browsing is available in PC Bridge mode</string>
+    <string name="msg_ls_thought_sent">Request sent to Antigravity ConversationService (ID: %1$s).</string>
+    <string name="msg_ls_session_started">Session **%1$s** started on Antigravity Language Server.\n\n- **Conversation ID:** `%2$s`\n- **Status:** `%3$s`\n\nRefresh the chat list to track progress, or switch to **Antigravity PC Bridge** mode for full response and tool call streaming.</string>
+    <string name="err_bridge_auth_mismatch">Authentication error: binding token does not match PC Bridge</string>
+    <string name="err_bridge_empty_stream">Empty response stream from PC Bridge</string>
+    <string name="err_bridge_connect">PC Bridge connection error: %1$s</string>
+    <string name="err_stream_failed">Streaming error: %1$s</string>
+    <string name="err_bridge_all_routes_failed">PC Bridge %1$s is unreachable on all routes</string>
+    <string name="err_missing_gemini_key">Gemini API Key is not set. Open Connection Settings and enter a key from aistudio.google.com/app/api-keys.</string>
+    <string name="err_gemini_empty_stream">Empty SSE stream from Gemini API</string>
+    <string name="err_gemini_network">Gemini API network error: %1$s</string>
+    <string name="err_gemini_stream">Gemini stream error: %1$s</string>
 </resources>

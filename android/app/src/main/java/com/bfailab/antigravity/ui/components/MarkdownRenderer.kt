@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -43,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.ui.theme.AgyColors
 import kotlinx.coroutines.delay
 
@@ -330,7 +332,7 @@ private fun CodeBlockCard(language: String, code: String) {
                 ) {
                     Icon(
                         imageVector = if (copied) Icons.Outlined.Check else Icons.Outlined.ContentCopy,
-                        contentDescription = "Копировать код",
+                        contentDescription = stringResource(R.string.action_copy_code),
                         tint = if (copied) AgyColors.SignalEmerald else AgyColors.TextSecondary,
                         modifier = Modifier.size(15.dp),
                     )

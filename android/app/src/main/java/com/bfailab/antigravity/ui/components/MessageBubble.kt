@@ -48,12 +48,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.ChatMessage
 import com.bfailab.antigravity.model.MessageRole
 import com.bfailab.antigravity.model.ToolCallItem
@@ -166,7 +168,10 @@ private fun AssistantTurnView(
                         .background(AgyColors.PlasmaCyan, CircleShape)
                 )
                 Text(
-                    text = if (message.thinking.isNotEmpty() && message.content.isEmpty()) "размышляет..." else "генерирует...",
+                    text = stringResource(
+                        if (message.thinking.isNotEmpty() && message.content.isEmpty()) R.string.status_thinking
+                        else R.string.status_generating
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                     color = AgyColors.PlasmaCyan,
                 )
@@ -221,7 +226,7 @@ private fun AssistantTurnView(
                     color = AgyColors.PlasmaCyan,
                 )
                 Text(
-                    text = "Подключение к агенту...",
+                    text = stringResource(R.string.status_connecting_agent),
                     style = MaterialTheme.typography.bodySmall,
                     color = AgyColors.TextMuted,
                 )
@@ -242,7 +247,7 @@ private fun AssistantTurnView(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.ContentCopy,
-                            contentDescription = "Копировать ответ",
+                            contentDescription = stringResource(R.string.action_copy_response),
                             tint = AgyColors.TextMuted,
                             modifier = Modifier.size(15.dp),
                         )
@@ -254,7 +259,7 @@ private fun AssistantTurnView(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Refresh,
-                                contentDescription = "Повторить",
+                                contentDescription = stringResource(R.string.action_retry),
                                 tint = AgyColors.TextMuted,
                                 modifier = Modifier.size(15.dp),
                             )
@@ -320,7 +325,10 @@ private fun ThinkingAccordion(
                         modifier = Modifier.size(16.dp),
                     )
                     Text(
-                        text = if (isStreaming) "Ход размышлений..." else "Ход размышлений",
+                        text = stringResource(
+                            if (isStreaming) R.string.thinking_process_streaming
+                            else R.string.thinking_process
+                        ),
                         style = MaterialTheme.typography.labelLarge,
                         color = AgyColors.PlasmaCyan,
                     )
@@ -441,7 +449,7 @@ fun ToolCallCard(
                 ) {
                     if (call.args.isNotBlank()) {
                         Text(
-                            text = "ARGS",
+                            text = stringResource(R.string.tool_args),
                             style = MaterialTheme.typography.labelSmall,
                             color = AgyColors.TextMuted,
                         )
@@ -454,7 +462,7 @@ fun ToolCallCard(
                     }
                     if (call.result.isNotBlank()) {
                         Text(
-                            text = "OUTPUT",
+                            text = stringResource(R.string.tool_output),
                             style = MaterialTheme.typography.labelSmall,
                             color = AgyColors.TextMuted,
                         )

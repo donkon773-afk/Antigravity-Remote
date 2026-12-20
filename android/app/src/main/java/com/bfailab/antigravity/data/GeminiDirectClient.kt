@@ -1,5 +1,8 @@
 package com.bfailab.antigravity.data
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.ChatMessage
 import com.bfailab.antigravity.model.MessageRole
 import com.bfailab.antigravity.model.ThinkingLevel
@@ -28,6 +31,7 @@ import java.util.concurrent.TimeUnit
  * `thinkingConfig` reasoning deltas, multi-turn context, and instant cancellation.
  */
 class GeminiDirectClient(
+    private val appContext: Context? = null,
     private val httpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(0, TimeUnit.SECONDS)
@@ -35,6 +39,11 @@ class GeminiDirectClient(
         .build(),
 ) {
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
+
+    private fun s(@StringRes resId: Int, fallback: String, vararg args: Any): String {
+        val ctx = appContext ?: return fallback
+        return LocaleHelper.getString(ctx, resId, *args)
+    }
 
     suspend fun verifyApiKey(apiKey: String): Result<Int> = withContext(Dispatchers.IO) {
         runCatching {
@@ -62,7 +71,10 @@ class GeminiDirectClient(
         if (apiKey.isBlank()) {
             trySend(
                 StreamEvent.Error(
-                    "Не задан Gemini API Key. Откройте Настройки подключения и укажите ключ с aistudio.google.com/app/api-keys."
+                    s(
+                        R.string.err_missing_gemini_key,
+                        "Gemini API Key is not set. Open Connection Settings and enter a key from aistudio.google.com/app/api-keys.",
+                    )
                 )
             )
             close()
@@ -127,7 +139,7 @@ class GeminiDirectClient(
                     }
                     val source = resp.body?.source()
                     if (source == null) {
-                        trySend(StreamEvent.Error("Пустой SSE-поток от Gemini API"))
+                        trySend(StreamEvent.Error(s(R.string.err_gemini_empty_stream, "Empty SSE stream from Gemini API")))
                         close()
                         return@use
                     }
@@ -144,11 +156,13 @@ class GeminiDirectClient(
                 }
             } catch (e: IOException) {
                 if (!call.isCanceled()) {
-                    trySend(StreamEvent.Error("Сетевая ошибка Gemini API: ${e.message ?: e.javaClass.simpleName}"))
+                    val detail = e.message ?: e.javaClass.simpleName
+                    trySend(StreamEvent.Error(s(R.string.err_gemini_network, "Gemini API network error: $detail", detail)))
                 }
                 close()
             } catch (e: Exception) {
-                trySend(StreamEvent.Error("Ошибка Gemini потока: ${e.message ?: e.javaClass.simpleName}"))
+                val detail = e.message ?: e.javaClass.simpleName
+                trySend(StreamEvent.Error(s(R.string.err_gemini_stream, "Gemini stream error: $detail", detail)))
                 close()
             }
         }

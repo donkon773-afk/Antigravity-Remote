@@ -1,5 +1,8 @@
 package com.bfailab.antigravity.data
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.ArtifactSummary
 import com.bfailab.antigravity.model.BridgeHealth
 import com.bfailab.antigravity.model.ChatMessage
@@ -44,12 +47,17 @@ data class BridgeConversationDetail(
  * Native HTTP + SSE client for the Antigravity PC Companion Bridge (`bridge/server.py`).
  */
 class AntigravityBridgeClient(
+    private val appContext: Context? = null,
     private val httpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(0, TimeUnit.SECONDS) // Infinite read timeout for SSE streams
         .writeTimeout(30, TimeUnit.SECONDS)
         .build(),
 ) {
+    private fun s(@StringRes resId: Int, fallback: String, vararg args: Any): String {
+        val ctx = appContext ?: return fallback
+        return LocaleHelper.getString(ctx, resId, *args)
+    }
     private val probeClient: OkHttpClient = httpClient.newBuilder()
         .connectTimeout(2200, TimeUnit.MILLISECONDS)
         .readTimeout(2500, TimeUnit.MILLISECONDS)
@@ -99,7 +107,12 @@ class AntigravityBridgeClient(
                     val authRequired = obj["authRequired"]?.jsonPrimitive?.booleanOrNull == true
                     val authenticated = obj["authenticated"]?.jsonPrimitive?.booleanOrNull ?: true
                     if (authRequired && !authenticated) {
-                        throw IOException("Ошибка авторизации: токен привязки не совпадает с ПК-мостом")
+                        throw IOException(
+                            s(
+                                R.string.err_bridge_auth_mismatch,
+                                "Authentication error: binding token does not match PC Bridge",
+                            )
+                        )
                     }
                     BridgeHealth(
                         status = obj["status"]?.jsonPrimitive?.content ?: "ok",
@@ -362,7 +375,7 @@ class AntigravityBridgeClient(
                     }
                     val source = resp.body?.source()
                     if (source == null) {
-                        trySend(StreamEvent.Error("Пустой поток ответа от ПК-моста"))
+                        trySend(StreamEvent.Error(s(R.string.err_bridge_empty_stream, "Empty response stream from PC Bridge")))
                         close()
                         return@use
                     }
@@ -392,11 +405,13 @@ class AntigravityBridgeClient(
                 }
             } catch (e: IOException) {
                 if (!call.isCanceled()) {
-                    trySend(StreamEvent.Error("Ошибка подключения к ПК-мосту: ${e.message ?: e.javaClass.simpleName}"))
+                    val detail = e.message ?: e.javaClass.simpleName
+                    trySend(StreamEvent.Error(s(R.string.err_bridge_connect, "PC Bridge connection error: $detail", detail)))
                 }
                 close()
             } catch (e: Exception) {
-                trySend(StreamEvent.Error("Ошибка стриминга: ${e.message ?: e.javaClass.simpleName}"))
+                val detail = e.message ?: e.javaClass.simpleName
+                trySend(StreamEvent.Error(s(R.string.err_stream_failed, "Streaming error: $detail", detail)))
                 close()
             }
         }
@@ -409,7 +424,9 @@ class AntigravityBridgeClient(
 
     private fun parseConversation(o: JsonObject): Conversation = Conversation(
         id = o["id"]?.jsonPrimitive?.content.orEmpty(),
-        title = o["title"]?.jsonPrimitive?.content.orEmpty().ifBlank { "Новый диалог" },
+        title = o["title"]?.jsonPrimitive?.content.orEmpty().ifBlank {
+            s(R.string.new_conversation, "New chat")
+        },
         summary = o["summary"]?.jsonPrimitive?.content.orEmpty(),
         model = o["model"]?.jsonPrimitive?.content.orEmpty().ifBlank { "gemini-2.5-flash" },
         workspacePath = o["workspacePath"]?.jsonPrimitive?.content.orEmpty(),

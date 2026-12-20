@@ -1,7 +1,9 @@
 package com.bfailab.antigravity.data
 
+import android.content.Context
 import android.os.Build
 import com.bfailab.antigravity.BuildConfig
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.AppSettings
 import com.bfailab.antigravity.model.BridgeHealth
 import com.bfailab.antigravity.model.ConnectionMode
@@ -171,6 +173,7 @@ data class ResolvedEndpoint(
 
 class BridgeEndpointResolver(
     private val profile: DeviceBindingProfile = DeviceBinding.profile,
+    private val appContext: Context? = null,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -238,7 +241,11 @@ class BridgeEndpointResolver(
         }
 
         val lastError = probeResults.firstNotNullOfOrNull { it.third.exceptionOrNull() }
-            ?: IllegalStateException("ПК-мост ${profile.hostName.ifBlank { "" }} недоступен по всем маршрутам")
+            ?: IllegalStateException(
+                appContext?.let {
+                    LocaleHelper.getString(it, R.string.err_bridge_all_routes_failed, profile.hostName)
+                } ?: "PC Bridge ${profile.hostName} is unreachable on all routes"
+            )
         Result.failure(lastError)
     }
 

@@ -43,12 +43,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.bfailab.antigravity.R
 import com.bfailab.antigravity.model.ArtifactSummary
 import com.bfailab.antigravity.ui.state.AntigravityUiState
 import com.bfailab.antigravity.ui.theme.AgyColors
@@ -67,9 +69,9 @@ fun AuxiliaryInspectorSheet(
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
     val tabs = listOf(
-        "Инструменты (${state.allSessionToolCalls.size})",
-        "Артефакты (${state.artifacts.size})",
-        "Файлы (${state.workspaceFiles.size})",
+        stringResource(R.string.inspector_tab_tools, state.allSessionToolCalls.size),
+        stringResource(R.string.inspector_tab_artifacts, state.artifacts.size),
+        stringResource(R.string.inspector_tab_files, state.workspaceFiles.size),
     )
 
     ModalBottomSheet(
@@ -84,7 +86,7 @@ fun AuxiliaryInspectorSheet(
                 .navigationBarsPadding(),
         ) {
             Text(
-                text = "Инспектор сессии",
+                text = stringResource(R.string.session_inspector),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 4.dp),
@@ -98,9 +100,9 @@ fun AuxiliaryInspectorSheet(
                     .padding(horizontal = 18.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                MetricTile("Вход", tokens.promptTokens.toString(), Modifier.weight(1f))
-                MetricTile("Ответ", tokens.outputTokens.toString(), Modifier.weight(1f))
-                MetricTile("Мысли", tokens.thoughtTokens.toString(), Modifier.weight(1f))
+                MetricTile(stringResource(R.string.inspector_metric_input), tokens.promptTokens.toString(), Modifier.weight(1f))
+                MetricTile(stringResource(R.string.inspector_metric_output), tokens.outputTokens.toString(), Modifier.weight(1f))
+                MetricTile(stringResource(R.string.inspector_metric_thoughts), tokens.thoughtTokens.toString(), Modifier.weight(1f))
             }
 
             TabRow(
@@ -136,7 +138,7 @@ fun AuxiliaryInspectorSheet(
                     if (tools.isEmpty()) {
                         EmptyInspectorHint(
                             icon = Icons.Outlined.Terminal,
-                            text = "В этой сессии агент ещё не вызывал инструменты. В режиме ПК-моста с Antigravity SDK здесь отображаются все вызовы инструментов в реальном времени.",
+                            text = stringResource(R.string.inspector_empty_tools),
                         )
                     } else {
                         LazyColumn(
@@ -154,7 +156,7 @@ fun AuxiliaryInspectorSheet(
                     if (state.artifacts.isEmpty()) {
                         EmptyInspectorHint(
                             icon = Icons.Outlined.Description,
-                            text = "Артефакты не найдены. Выберите синхронизированную сессию Antigravity Desktop в боковой панели, чтобы просматривать её Markdown-артефакты.",
+                            text = stringResource(R.string.inspector_empty_artifacts),
                         )
                     } else {
                         LazyColumn(
@@ -188,13 +190,13 @@ fun AuxiliaryInspectorSheet(
                                                 color = AgyColors.TextPrimary,
                                             )
                                             Text(
-                                                text = "${artifact.sizeBytes} байт",
+                                                text = stringResource(R.string.inspector_bytes, artifact.sizeBytes),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = AgyColors.TextMuted,
                                             )
                                         }
                                         Text(
-                                            text = "Открыть",
+                                            text = stringResource(R.string.action_open),
                                             style = MaterialTheme.typography.labelMedium,
                                             color = AgyColors.OrbitalIndigoSoft,
                                         )
@@ -209,7 +211,7 @@ fun AuxiliaryInspectorSheet(
                     if (state.workspaceFiles.isEmpty()) {
                         EmptyInspectorHint(
                             icon = Icons.Outlined.FolderOpen,
-                            text = "Подключите ПК-мост Antigravity, чтобы видеть дерево файлов активного проекта на компьютере.",
+                            text = stringResource(R.string.inspector_empty_files),
                         )
                     } else {
                         LazyColumn(
@@ -332,7 +334,7 @@ fun ArtifactViewerDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Outlined.Close, contentDescription = "Закрыть", tint = AgyColors.TextPrimary)
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = AgyColors.TextPrimary)
                 }
                 Text(
                     text = name,

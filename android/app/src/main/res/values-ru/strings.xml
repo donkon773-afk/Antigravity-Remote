@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Antigravity</string>
+
+    <!-- Connection modes -->
+    <string name="mode_pc_bridge_label">ПК-мост Antigravity</string>
+    <string name="mode_pc_bridge_short">ПК-мост</string>
+    <string name="mode_direct_gemini_label">Прямой Gemini API</string>
+    <string name="mode_direct_gemini_short">Gemini API</string>
+    <string name="mode_connect_rpc_label">Connect RPC (LS)</string>
+    <string name="mode_connect_rpc_short">Connect LS</string>
+
+    <!-- Thinking levels -->
+    <string name="thinking_off">Выкл</string>
+    <string name="thinking_low">Низкий</string>
+    <string name="thinking_medium">Средний</string>
+    <string name="thinking_high">Высокий</string>
+
+    <!-- Slash commands -->
+    <string name="slash_plan_title">Пошаговый план</string>
+    <string name="slash_plan_desc">Спроектировать архитектуру и план реализации перед кодом</string>
+    <string name="slash_debug_title">Диагностика бага</string>
+    <string name="slash_debug_desc">Найти корневую причину ошибки и предложить точное исправление</string>
+    <string name="slash_review_title">Код-ревью</string>
+    <string name="slash_review_desc">Проверить код на баги, безопасность и производительность</string>
+    <string name="slash_refactor_title">Рефакторинг</string>
+    <string name="slash_refactor_desc">Улучшить структуру и читаемость без поломки поведения</string>
+    <string name="slash_explain_title">Объяснить</string>
+    <string name="slash_explain_desc">Разобрать концепцию или фрагмент кода на понятных примерах</string>
+    <string name="slash_test_title">Написать тесты</string>
+    <string name="slash_test_desc">Сгенерировать unit- и edge-case тесты</string>
+
+    <!-- Common actions & labels -->
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_ok">Ок</string>
+    <string name="action_open">Открыть</string>
+    <string name="action_rename">Переименовать</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_copy_code">Копировать код</string>
+    <string name="action_copy_response">Копировать ответ</string>
+    <string name="action_copy_command">Копировать команду</string>
+    <string name="action_configure">Настроить</string>
+    <string name="action_change_dot">· Изменить</string>
+    <string name="action_menu">Меню</string>
+    <string name="action_sync">Синхронизировать</string>
+    <string name="action_actions">Действия</string>
+    <string name="action_pin">Закрепить</string>
+    <string name="action_unpin">Открепить</string>
+    <string name="action_star">В избранное</string>
+    <string name="action_unstar">Убрать из избранного</string>
+
+    <!-- Main screen -->
+    <string name="new_conversation">Новый диалог</string>
+    <string name="session_inspector">Инспектор сессии</string>
+    <string name="connection_settings">Настройки подключения</string>
+    <string name="banner_needs_setup">Укажите Gemini API Key или подключите ПК-мост Antigravity в настройках.</string>
+    <string name="rename_dialog_title">Переименовать диалог</string>
+    <string name="hero_subtitle">Нативный Android-клиент для агентов, стриминга размышлений и синхронизации с рабочим пространством</string>
+    <string name="starter_plan_title">План задачи</string>
+    <string name="starter_plan_sub">/plan архитектура</string>
+    <string name="starter_debug_title">Отладка бага</string>
+    <string name="starter_debug_sub">/debug анализ ошибки</string>
+    <string name="starter_review_title">Код-ревью</string>
+    <string name="starter_review_sub">/review проверка кода</string>
+    <string name="starter_refactor_title">Рефакторинг</string>
+    <string name="starter_refactor_sub">/refactor улучшить код</string>
+
+    <!-- Composer -->
+    <string name="composer_placeholder_readonly">Отправьте сообщение, чтобы продолжить в новом чате...</string>
+    <string name="composer_placeholder">Спросите Antigravity или введите / для команд...</string>
+    <string name="composer_slash_commands">Слэш-команды</string>
+    <string name="composer_stop">Остановить генерацию</string>
+    <string name="composer_send">Отправить</string>
+
+    <!-- Message bubble -->
+    <string name="status_thinking">размышляет...</string>
+    <string name="status_generating">генерирует...</string>
+    <string name="status_connecting_agent">Подключение к агенту...</string>
+    <string name="thinking_process_streaming">Ход размышлений...</string>
+    <string name="thinking_process">Ход размышлений</string>
+    <string name="tool_args">АРГУМЕНТЫ</string>
+    <string name="tool_output">ВЫВОД</string>
+
+    <!-- Navigation drawer -->
+    <string name="drawer_search_placeholder">Поиск диалогов...</string>
+    <string name="drawer_section_pinned">ЗАКРЕПЛЁННЫЕ</string>
+    <string name="drawer_section_chats">ДИАЛОГИ</string>
+    <string name="drawer_section_desktop">ANTIGRAVITY DESKTOP (%1$d)</string>
+    <string name="drawer_empty_chats">Пока нет диалогов</string>
+    <string name="drawer_connection_settings">Подключение и настройки</string>
+    <string name="status_agy_online">Antigravity 4 онлайн</string>
+    <string name="status_sdk_online">SDK онлайн</string>
+    <string name="status_connected">Подключено</string>
+    <string name="status_gemini_ready">Gemini API готов</string>
+    <string name="status_connecting">Подключение...</string>
+    <string name="status_needs_api_key">Нужен API-ключ</string>
+    <string name="status_offline">Не подключено</string>
+
+    <!-- Model picker -->
+    <string name="model_picker_title">Модели Antigravity (%1$d)</string>
+    <string name="model_picker_thinking_depth">Глубина размышлений (Thinking)</string>
+    <string name="model_picker_custom_placeholder">Другой model ID (напр. gemini-4-neon-xhigh)</string>
+
+    <!-- Inspector sheet -->
+    <string name="inspector_tab_tools">Инструменты (%1$d)</string>
+    <string name="inspector_tab_artifacts">Артефакты (%1$d)</string>
+    <string name="inspector_tab_files">Файлы (%1$d)</string>
+    <string name="inspector_metric_input">Вход</string>
+    <string name="inspector_metric_output">Ответ</string>
+    <string name="inspector_metric_thoughts">Мысли</string>
+    <string name="inspector_empty_tools">В этой сессии агент ещё не вызывал инструменты. В режиме ПК-моста с Antigravity SDK здесь отображаются все вызовы инструментов в реальном времени.</string>
+    <string name="inspector_empty_artifacts">Артефакты не найдены. Выберите синхронизированную сессию Antigravity Desktop в боковой панели, чтобы просматривать её Markdown-артефакты.</string>
+    <string name="inspector_bytes">%1$d байт</string>
+    <string name="inspector_empty_files">Подключите ПК-мост Antigravity, чтобы видеть дерево файлов активного проекта на компьютере.</string>
+
+    <!-- Settings dialog -->
+    <string name="settings_title">Настройки Antigravity</string>
+    <string name="settings_section_language">ЯЗЫК ИНТЕРФЕЙСА</string>
+    <string name="language_system">Системный</string>
+    <string name="language_en">English</string>
+    <string name="language_uk">Українська</string>
+    <string name="language_ru">Русский</string>
+    <string name="settings_section_mode">РЕЖИМ ПОДКЛЮЧЕНИЯ</string>
+    <string name="settings_mode_bridge_title">ПК-мост Antigravity (Рекомендуется)</string>
+    <string name="settings_mode_bridge_sub">Antigravity SDK, стриминг мыслей и вызовов инструментов, синхронизация локальных чатов Desktop и файлов проекта по Wi-Fi / Tailscale / USB.</string>
+    <string name="settings_mode_gemini_title">Прямой Gemini API (Автономно)</string>
+    <string name="settings_mode_gemini_sub">Работает прямо с телефона без ПК. Поддерживает потоковую генерацию, Thinking и историю диалогов локально на устройстве.</string>
+    <string name="settings_mode_rpc_title">Прямой Connect RPC (ConversationService)</string>
+    <string name="settings_mode_rpc_sub">Напрямую к product.v1.ConversationService локального Antigravity Language Server по адресу и CSRF-токену.</string>
+    <string name="settings_binding_title">Постоянная привязка к ПК</string>
+    <string name="settings_this_device">Это устройство</string>
+    <string name="settings_active_route">Активный маршрут: %1$s • </string>
+    <string name="settings_auto_failover">Автопереключение: Wi-Fi LAN → Tailscale → USB → UDP-поиск</string>
+    <string name="settings_reconnect_host">Переподключить к %1$s</string>
+    <string name="settings_section_bridge_params">ПАРАМЕТРЫ ПК-МОСТА</string>
+    <string name="settings_bridge_url_label">URL ПК-моста</string>
+    <string name="settings_bridge_url_placeholder">http://192.168.1.50:8787 или http://127.0.0.1:8787</string>
+    <string name="settings_bridge_token_label">Токен авторизации (если задан AGY_BRIDGE_TOKEN)</string>
+    <string name="settings_bridge_token_placeholder">Необязательно для домашней сети</string>
+    <string name="settings_bridge_gemini_key_label">Gemini API Key (опционально, передаётся на ПК-мост)</string>
+    <string name="settings_bridge_gemini_key_placeholder">AIza... (если не задан в env на ПК)</string>
+    <string name="settings_usb_title">Подключение по USB (без Wi-Fi)</string>
+    <string name="settings_sync_desktop_title">Синхронизировать Antigravity Desktop</string>
+    <string name="settings_sync_desktop_sub">Показывать локальные сессии и артефакты с ПК</string>
+    <string name="settings_section_direct_gemini">ПРЯМОЙ GEMINI API</string>
+    <string name="settings_gemini_key_label">Gemini API Key</string>
+    <string name="settings_gemini_key_placeholder">AIza... (aistudio.google.com/app/api-keys)</string>
+    <string name="settings_section_ls">ANTIGRAVITY LANGUAGE SERVER (CONNECT RPC)</string>
+    <string name="settings_ls_csrf_placeholder">CSRF токен сервера</string>
+    <string name="settings_testing_connection">Проверка соединения...</string>
+    <string name="settings_test_connection">Проверить подключение</string>
+    <string name="settings_section_system_instructions">СИСТЕМНЫЕ ИНСТРУКЦИИ АГЕНТА</string>
+
+    <!-- ViewModel / Repository / Client messages -->
+    <string name="err_bridge_unavailable">ПК-мост недоступен: %1$s</string>
+    <string name="err_ls_unavailable">ConversationService недоступен: %1$s</string>
+    <string name="err_markdown_prefix">Ошибка:</string>
+    <string name="msg_chat_deleted">Диалог удалён</string>
+    <string name="err_open_artifact">Не удалось открыть артефакт: %1$s</string>
+    <string name="msg_settings_saved">Настройки сохранены</string>
+    <string name="msg_binding_restored">Восстановлена привязка к %1$s</string>
+    <string name="label_pc_fallback">ПК</string>
+    <string name="err_connection_failed">Ошибка подключения</string>
+    <string name="engine_sdk_active">Antigravity SDK активен</string>
+    <string name="engine_gemini_pc">Gemini API на ПК</string>
+    <string name="engine_desktop_sync">Синхронизация Desktop</string>
+    <string name="msg_connected_bridge">Подключено к %1$s • %2$s (%3$s)</string>
+    <string name="msg_gemini_key_verified">Gemini API ключ подтверждён (доступно моделей: %1$d+)</string>
+    <string name="msg_connected_ls">Подключено к ConversationService (диалогов: %1$d)</string>
+    <string name="err_workspace_files_bridge_only">Просмотр файлов проекта доступен в режиме ПК-моста</string>
+    <string name="msg_ls_thought_sent">Запрос отправлен в Antigravity ConversationService (ID: %1$s).</string>
+    <string name="msg_ls_session_started">Сессия **%1$s** запущена на Antigravity Language Server.\n\n- **Conversation ID:** `%2$s`\n- **Статус:** `%3$s`\n\nОбновите список диалогов, чтобы отслеживать состояние выполнения, или переключитесь в режим **ПК-мост Antigravity** для полного стриминга ответов и вызовов инструментов.</string>
+    <string name="err_bridge_auth_mismatch">Ошибка авторизации: токен привязки не совпадает с ПК-мостом</string>
+    <string name="err_bridge_empty_stream">Пустой поток ответа от ПК-моста</string>
+    <string name="err_bridge_connect">Ошибка подключения к ПК-мосту: %1$s</string>
+    <string name="err_stream_failed">Ошибка стриминга: %1$s</string>
+    <string name="err_bridge_all_routes_failed">ПК-мост %1$s недоступен по всем маршрутам</string>
+    <string name="err_missing_gemini_key">Не задан Gemini API Key. Откройте Настройки подключения и укажите ключ с aistudio.google.com/app/api-keys.</string>
+    <string name="err_gemini_empty_stream">Пустой SSE-поток от Gemini API</string>
+    <string name="err_gemini_network">Сетевая ошибка Gemini API: %1$s</string>
+    <string name="err_gemini_stream">Ошибка Gemini потока: %1$s</string>
+</resources>
