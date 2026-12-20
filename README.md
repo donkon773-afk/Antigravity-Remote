@@ -91,6 +91,14 @@ Optional: a `bridge/data/device_binding.json` file present at build time bakes t
 
 </details>
 
+## Download · Завантажити · Скачать
+
+📦 [**APK 1.1.0**](https://github.com/donkon773-afk/Antigravity-Remote/releases/latest) (Android 8+)
+
+- 🇬🇧 Debug-signed build. Allow installs from unknown sources, then open the APK.
+- 🇺🇦 Збірка з debug-підписом. Дозвольте встановлення з невідомих джерел і відкрийте APK.
+- 🇷🇺 Сборка с debug-подписью. Разрешите установку из неизвестных источников и откройте APK.
+
 ## 🦊 BlackFox ecosystem
 
 | Project | What it is |
@@ -100,3 +108,7 @@ Optional: a `bridge/data/device_binding.json` file present at build time bakes t
 | [OnePC Plus](https://github.com/donkon773-afk/OnePC-Plus) | Links your Windows PCs: files, programs, shared compute, remote windows, AI agent |
 | [BlackFox Multi-Harness](https://github.com/donkon773-afk/BlackFox-Multi-Harness) | Android remote for Claude Code, Codex, Antigravity and Mistral Vibe on your PC |
 | [Antigravity Remote](https://github.com/donkon773-afk/Antigravity-Remote) | Unofficial Android client for Google Antigravity on your PC |
+
+## License
+
+[MIT](LICENSE)
