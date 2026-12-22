@@ -2,6 +2,23 @@
 
 Unofficial Android client for Google Antigravity on your PC. Kotlin · Jetpack Compose · Python bridge · part of the BlackFox ecosystem.
 
+## Screenshots
+
+App screens rendered from the source with sample conversations.
+
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" width="250" alt="Start screen"></a><br><sub>Start screen</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/chat.png"><img src="docs/screenshots/chat.png" width="250" alt="Chat with tool calls"></a><br><sub>Chat with tool calls</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/conversations.png"><img src="docs/screenshots/conversations.png" width="250" alt="Conversations"></a><br><sub>Conversations</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/models.png"><img src="docs/screenshots/models.png" width="250" alt="Model picker and thinking level"></a><br><sub>Model picker and thinking level</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/inspector.png"><img src="docs/screenshots/inspector.png" width="250" alt="Session inspector"></a><br><sub>Session inspector</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" width="250" alt="Connection settings"></a><br><sub>Connection settings</sub></td>
+  </tr>
+</table>
+
 ## About
 
 **Antigravity Remote** is an unofficial native Android client (Kotlin, Jetpack Compose) for Google Antigravity running on your PC. A small companion bridge on the PC (`bridge/server.py`, Python, no required dependencies) exposes the installed `agy` CLI over HTTP and SSE, so you can talk to the models you are signed into straight from your phone.
