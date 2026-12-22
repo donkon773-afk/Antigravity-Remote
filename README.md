@@ -1,5 +1,13 @@
 # Antigravity Remote
 
+> [!IMPORTANT]
+> **This project is frozen and closed.** On December 21, 2026 Google released the [official Antigravity app for Android and iPhone](https://9to5google.com/2026/12/21/google-antigravity-android-iphone/), so this unofficial client is no longer needed.
+> There will be no new versions, fixes or support. The code and the last release stay available as is.
+>
+> 🇺🇦 **Проєкт заморожено й закрито.** 21 грудня 2026 року Google випустила офіційний застосунок Antigravity для Android та iPhone. Нових версій, виправлень і підтримки не буде, код і останній випуск залишаються доступними.
+>
+> 🇷🇺 **Проект заморожен и закрыт.** 21 декабря 2026 года Google выпустила официальное приложение Antigravity для Android и iPhone. Новых версий, исправлений и поддержки не будет, код и последний выпуск остаются доступны.
+
 Unofficial Android client for Google Antigravity on your PC. Kotlin · Jetpack Compose · Python bridge · part of the BlackFox ecosystem.
 
 ## Screenshots
